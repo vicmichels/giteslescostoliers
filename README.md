@@ -540,8 +540,15 @@ Enregistrer. Si Wix refuse de modifier ces enregistrements, c'est en général q
 ### DNS chez Wix (le domaine reste enregistré chez Wix, renouvellement le 3 déc. 2028)
 - A `giteslescostoliers.com` → `75.2.60.5` (au lieu des 3 IP Wix 185.230.63.171 / .186 / .107).
 - CNAME `www` → `giteslescostoliers.netlify.app` (au lieu de `cdn3.wixdns.net`).
-- Inchangés : MX Google Workspace, TXT (vérification Google, SPF), serveurs de noms `ns8/ns9.wixdns.net`, CNAME `de/en/fr/nl` (vers Wix, inutiles une fois le Premium Wix arrêté).
-- Retour arrière : remettre les 3 A Wix et le CNAME www vers `cdn3.wixdns.net`.
+- CNAME `de`, `en`, `fr`, `nl` → `giteslescostoliers.netlify.app` (anciens sous-domaines de langue de Wix, encore dans Google) : déclarés comme alias dans Netlify et redirigés en 301 par `netlify.toml` (`nl.` → `/nl/…`, les autres → la page française).
+- TXT `google-site-verification=I1QhK86…` : vérification Search Console (compte Google de Vic). **Ne pas supprimer.** L'ancien TXT `google-site-verification=_lBriQ…` (propriétaire de l'époque Wix) peut être retiré plus tard.
+- Inchangés : MX Google Workspace, TXT SPF, serveurs de noms `ns8/ns9.wixdns.net`.
+
+### Référencement
+- **Google Search Console** (compte Google de Vic) : propriété « Domaine » `giteslescostoliers.com`, validée par DNS le 2 déc. 2026 ; sitemap `https://www.giteslescostoliers.com/sitemap.xml` envoyé.
+- **Bing Webmaster Tools** (connexion Google de Vic) : site importé depuis Search Console (alimente aussi Yahoo, DuckDuckGo, Ecosia).
+- Anciennes adresses Wix encore indexées (`/service-page/…`, `/services-1`, `/book-online`, `/ligging`, sous-domaines `nl.`…) : redirections 301 dans `netlify.toml`, testées le 2 déc. 2026.
+- Retour arrière : remettre les 3 A Wix et les CNAME www, de, en, fr, nl vers `cdn3.wixdns.net`.
 
 ### À faire
 - [ ] Résilier le Premium du site Wix après quelques jours (garder le domaine et Google Workspace).
