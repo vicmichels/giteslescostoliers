@@ -1,9 +1,8 @@
 [build]
   publish = "."
   command = ""
-  # Plan gratuit : chaque mise en ligne coûte 15 crédits (300 par mois). On ne reconstruit pas
-  # le site quand seuls des fichiers de travail changent (README, outils, guides), ni quand seules
-  # les données du CMS changent : le site lit calendrier/tarifs/regles directement sur GitHub
+  # On ne reconstruit pas le site quand seuls des fichiers de travail changent (README, outils,
+  # guides), ni quand seules les données du CMS changent : le site lit calendrier/tarifs/regles directement sur GitHub
   # (voir DONNEES_CMS dans js/main.js ; le dépôt doit être PUBLIC). Code 0 = ignorer.
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)README.md' ':(exclude)outils/' ':(exclude)Claude outputs/' ':(exclude)data/calendrier.json' ':(exclude)data/tarifs.json' ':(exclude)data/regles.json'"
 
@@ -12,6 +11,65 @@
 # remote_images ne sert qu'aux images hébergées sur un autre domaine.
 [images]
   remote_images = []
+
+# Anciens sous-domaines de langue du site Wix (nl., fr., en., de.giteslescostoliers.com),
+# encore présents dans Google : renvoyés vers la même page du nouveau site.
+# Ces domaines sont déclarés comme alias dans Netlify (Domain management) et leurs CNAME pointent
+# vers giteslescostoliers.netlify.app chez Wix.
+[[redirects]]
+  from = "https://nl.giteslescostoliers.com/*"
+  to = "https://www.giteslescostoliers.com/nl/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://fr.giteslescostoliers.com/*"
+  to = "https://www.giteslescostoliers.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://en.giteslescostoliers.com/*"
+  to = "https://www.giteslescostoliers.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://de.giteslescostoliers.com/*"
+  to = "https://www.giteslescostoliers.com/:splat"
+  status = 301
+  force = true
+
+# Pages de services et de réservation Wix (sauna, ateliers) encore indexées.
+[[redirects]]
+  from = "/service-page/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/nl/service-page/*"
+  to = "/nl/"
+  status = 301
+
+[[redirects]]
+  from = "/services-1"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/nl/services-1"
+  to = "/nl/"
+  status = 301
+
+[[redirects]]
+  from = "/book-online"
+  to = "/reservation"
+  status = 301
+
+[[redirects]]
+  from = "/nl/book-online"
+  to = "/nl/reservation"
+  status = 301
 
 # Anciennes adresses du site Wix vers les nouvelles pages.
 # Une règle ne s'applique que si aucun fichier n'existe déjà à cette adresse.
