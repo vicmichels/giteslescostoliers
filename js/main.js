@@ -156,9 +156,20 @@
         return `/.netlify/images?url=${encodeURIComponent(src)}&w=${largeur}&q=75`;
     }
 
+    // Largeurs proposées au navigateur (srcset) : il choisit la plus petite suffisante pour
+    // l'écran (un téléphone ne télécharge pas la version 2000 px). À garder identique à
+    // LARGEURS_IMAGES dans outils/generer_pages.py (préchargement de la photo d'accueil).
+    const LARGEURS_IMAGES = [400, 800, 1200, 1600, 2000];
+    function srcsetImage(src, largeur) {
+        if (urlImage(src, largeur) === src) return ""; // pas de CDN (local, adresse externe)
+        const largeurs = LARGEURS_IMAGES.filter(l => l < largeur).concat(largeur);
+        return largeurs.map(l => `${urlImage(src, l)} ${l}w`).join(", ");
+    }
+
     // <img> passant par le CDN. Si le CDN échoue, on réessaie avec le fichier d'origine ;
     // si le fichier lui-même manque, `siAbsente` est appelé (pour masquer le bloc).
-    function image(src, largeur, alt, classe, siAbsente) {
+    // `tailles` = largeur affichée (attribut sizes) ; par défaut au plus `largeur` px.
+    function image(src, largeur, alt, classe, siAbsente, tailles) {
         const img = el("img", { alt: alt || "", class: classe, loading: "lazy", decoding: "async" });
         img.addEventListener("error", () => {
             if (img.dataset.origine || urlImage(src, largeur) === src) {
@@ -166,16 +177,23 @@
                 return;
             }
             img.dataset.origine = "1";
+            img.removeAttribute("srcset");
+            img.removeAttribute("sizes");
             img.src = src;
         });
+        const srcset = srcsetImage(src, largeur);
+        if (srcset) {
+            img.sizes = tailles || `(max-width: ${largeur}px) 100vw, ${largeur}px`;
+            img.srcset = srcset;
+        }
         img.src = urlImage(src, largeur);
         return img;
     }
 
     // Photo décrite dans data/images.json : { "src": "...", "alt": "..." }. null si absente.
-    function photo(objet, largeur, classe, siAbsente) {
+    function photo(objet, largeur, classe, siAbsente, tailles) {
         if (!objet || !objet.src) return null;
-        return image(objet.src, largeur, legende(objet), classe, siAbsente);
+        return image(objet.src, largeur, legende(objet), classe, siAbsente, tailles);
     }
     // Description d'une photo dans la langue de la page (« alt_nl » en néerlandais).
     function legende(objet) {

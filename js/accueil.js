@@ -65,9 +65,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const diapos = photos.map((p, i) => {
             const fig = C.el("figure", { class: "diapo", "aria-roledescription": tr("diapositive", "dia"), "aria-label": tr(`${i + 1} sur ${photos.length}`, `${i + 1} van ${photos.length}`) });
-            const img = C.photo(p, 2000, null, () => { fig.remove(); });
-            img.loading = i === 0 ? "eager" : "lazy";
-            if (i === 0) img.fetchPriority = "high";
+            const img = C.photo(p, 2000, null, () => { fig.remove(); }, "100vw");
+            if (i === 0) {
+                img.loading = "eager";
+                img.fetchPriority = "high";
+            } else {
+                // Les diapos sont empilées : pour le navigateur, toutes sont « visibles » et
+                // loading="lazy" ne suffit pas. On garde l'adresse de côté jusqu'au besoin.
+                img.dataset.srcset = img.getAttribute("srcset") || "";
+                img.dataset.src = img.getAttribute("src");
+                img.removeAttribute("srcset");
+                img.removeAttribute("src");
+            }
             fig.append(img);
             return fig;
         });
@@ -96,10 +105,25 @@ document.addEventListener("DOMContentLoaded", async () => {
                 d.setAttribute("aria-hidden", String(j !== actuelle));
             });
             boutonsPoints.forEach((b, j) => b.setAttribute("aria-current", String(j === actuelle)));
-            // Charge la photo suivante à l'avance pour un fondu sans attente.
-            const suivante = diapos[(actuelle + 1) % diapos.length].querySelector("img");
-            if (suivante) suivante.loading = "eager";
+            activer(diapos[actuelle]);
+            prechargerSuivante();
         }
+        // Donne son adresse à la photo d'une diapo (si elle ne l'a pas encore).
+        function activer(diapo) {
+            const img = diapo && diapo.querySelector("img");
+            if (!img || !img.dataset.src) return;
+            if (img.dataset.srcset) img.setAttribute("srcset", img.dataset.srcset);
+            img.src = img.dataset.src;
+            delete img.dataset.src;
+            delete img.dataset.srcset;
+        }
+        // Charge la photo suivante à l'avance pour un fondu sans attente, mais seulement une fois
+        // la page chargée : au premier affichage, elle ne doit pas ralentir la première photo.
+        function prechargerSuivante() {
+            if (document.readyState !== "complete") return;
+            activer(diapos[(actuelle + 1) % diapos.length]);
+        }
+        window.addEventListener("load", prechargerSuivante, { once: true });
         // Une seule minuterie à la fois, toujours repartie de zéro.
         function relancer() {
             clearInterval(minuterie);

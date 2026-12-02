@@ -109,6 +109,22 @@ def chemin_page(fichier, lang):
     return f"/{'nl/' if lang == 'nl' else ''}{slug}"
 
 
+# Largeurs des images responsives : identiques à LARGEURS_IMAGES dans js/main.js.
+LARGEURS_IMAGES = [400, 800, 1200, 1600, 2000]
+
+
+def prechargement_photo(src, largeur, tailles):
+    """<link rel="preload"> d'une photo servie par le CDN Netlify, avec le même srcset que js/main.js."""
+    if not src:
+        return ""
+    from urllib.parse import quote
+    url = lambda l: f"/.netlify/images?url={quote(src, safe='')}&w={l}&q=75"
+    largeurs = [l for l in LARGEURS_IMAGES if l < largeur] + [largeur]
+    srcset = ", ".join(f"{url(l)} {l}w" for l in largeurs)
+    return (f'\n    <link rel="preload" as="image" href="{esc(url(largeur))}" imagesrcset="{esc(srcset)}" '
+            f'imagesizes="{tailles}" fetchpriority="high">')
+
+
 def gabarit(fichier, titre, desc, main, scripts, extra_head="", indexer=True):
     courant = ' aria-current="page"'
     liens_nav = "\n".join(
@@ -142,9 +158,8 @@ def gabarit(fichier, titre, desc, main, scripts, extra_head="", indexer=True):
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Enriqueta:wght@400;700&family=Niconne&display=swap">
+    <link rel="preload" href="/assets/fonts/enriqueta-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/niconne-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css">{extra_head}
 </head>
 <body>
@@ -190,7 +205,6 @@ def gabarit(fichier, titre, desc, main, scripts, extra_head="", indexer=True):
                     <li><a href="tel:+33698097730">+33 6 98 09 77 30</a></li>
                     <li class="facebook">
                         <a href="https://www.facebook.com/maartenvicky" rel="noopener">
-                            <img src="/assets/images/logos/facebook.png" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">
                             {t("Suivez-nous sur Facebook", "Volg ons op Facebook")}
                         </a>
                     </li>
@@ -736,24 +750,29 @@ def page_accueil():
 
     </main>
 '''
-    extra = ""
-    if langue == "fr":
-        # Connexion au CMS : le lien d'invitation reçu par e-mail arrive sur l'accueil français.
-        extra = '\n    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js" defer></script>'
+    # Préchargement de la première photo du carrousel (l'élément le plus lourd de l'accueil) :
+    # le navigateur la demande dès la lecture du HTML, sans attendre accueil.js.
+    extra = prechargement_photo(((lire("data/images.json").get("accueil") or {}).get("carrousel") or [{}])[0].get("src"), 2000, "100vw")
     page = gabarit("index.html",
         t("Gîtes Les Costoliers | Gîtes avec piscine près de Sisteron", "Gîtes Les Costoliers | Vakantiehuizen met zwembad bij Sisteron"),
         t("Deux gîtes avec piscine à débordement à Châteauneuf-Miravail, dans la vallée du Jabron, à quinze minutes de Sisteron (Alpes-de-Haute-Provence).",
           "Twee gîtes met overloopzwembad in Châteauneuf-Miravail, in de Jabronvallei, op een kwartier van Sisteron (Alpes-de-Haute-Provence)."),
         main, ["accueil.js"], extra)
     if langue == "fr":
+        # Connexion au CMS : les liens d'invitation et de mot de passe oublié reçus par e-mail
+        # arrivent sur l'accueil français (#invite_token=…). Le widget Netlify Identity (54 Ko)
+        # n'est chargé que dans ce cas, pas pour les visiteurs.
         page = page.replace("</body>", '''    <script>
-        // Connexion au CMS : après l'invitation reçue par e-mail, renvoie vers l'administration.
-        window.addEventListener("load", function () {
-            if (!window.netlifyIdentity) return;
-            window.netlifyIdentity.on("init", function (user) {
-                if (!user) window.netlifyIdentity.on("login", function () { document.location.href = "/admin/"; });
-            });
-        });
+        if (/(invite|recovery|confirmation|email_change)_token=|access_token=/.test(location.hash)) {
+            var s = document.createElement("script");
+            s.src = "https://identity.netlify.com/v1/netlify-identity-widget.js";
+            s.onload = function () {
+                window.netlifyIdentity.on("init", function (user) {
+                    if (!user) window.netlifyIdentity.on("login", function () { document.location.href = "/admin/"; });
+                });
+            };
+            document.head.appendChild(s);
+        }
     </script>
 </body>''')
     ecrire("index.html", page)

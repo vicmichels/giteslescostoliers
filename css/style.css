@@ -2,11 +2,17 @@
    Couleurs et polices reprises du site d'origine : bandeau anthracite, vert sauge,
    titres en Enriqueta, texte en Helvetica. */
 
+/* Polices hébergées sur le site (assets/fonts, licence SIL OFL) : plus rapide que Google Fonts,
+   qui bloquait l'affichage. Jeu de caractères « latin » (français et néerlandais). */
+@font-face { font-family: "Enriqueta"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/enriqueta-400.woff2") format("woff2"); }
+@font-face { font-family: "Enriqueta"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/enriqueta-700.woff2") format("woff2"); }
+@font-face { font-family: "Niconne"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/niconne-400.woff2") format("woff2"); }
+
 :root {
     --encre: #2e2e2e;
     --vert-fonce: #222e13;
     --sauge: #9ab27d;
-    --sauge-fonce: #6f8a52;
+    --sauge-fonce: #56703a; /* assez foncé pour un texte lisible (contraste ≥ 4,5:1 sur blanc et sur sauge pâle) */
     --sauge-pale: #e9efe0;
     --logo: #c5d8ae;
     --gris: #f4f4f2;
@@ -172,11 +178,17 @@ p { margin: 0 0 1em; }
 .carrousel-prec:focus-visible, .carrousel-suiv:focus-visible { opacity: 1; }
 .carrousel-prec:hover, .carrousel-suiv:hover { background: rgba(46, 46, 46, 0.6); }
 .carrousel-points { position: absolute; left: 0; right: 0; bottom: 1rem; z-index: 2; display: flex; justify-content: center; gap: 0.5rem; }
+.carrousel-points { gap: 0; }
+/* Zone cliquable de 24 px (facile à toucher), le point visible reste petit. */
 .carrousel-points button {
-    width: 0.65rem; height: 0.65rem; padding: 0; border: 1px solid #fff; border-radius: 50%;
-    background: rgba(255, 255, 255, 0.25); cursor: pointer; box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+    width: 1.5rem; height: 1.5rem; padding: 0; border: 0; background: none; cursor: pointer;
+    display: grid; place-items: center;
 }
-.carrousel-points button[aria-current="true"] { background: #fff; }
+.carrousel-points button::before {
+    content: ""; width: 0.65rem; height: 0.65rem; border: 1px solid #fff; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25); box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+}
+.carrousel-points button[aria-current="true"]::before { background: #fff; }
 .carrousel-lecture {
     position: absolute; right: 1rem; bottom: 0.7rem; z-index: 2; width: 2rem; height: 2rem; padding: 0;
     border: 0; border-radius: 50%; background: rgba(46, 46, 46, 0.35); color: #fff; font-size: 0.7rem;
