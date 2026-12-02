@@ -1,0 +1,449 @@
+{
+  "prix_defaut": {
+    "provence_3": {
+      "nuit": 103,
+      "weekend": 124,
+      "semaine": 644
+    },
+    "provence_8": {
+      "nuit": 110,
+      "weekend": 138,
+      "semaine": 708
+    },
+    "alpes_2": {
+      "nuit": 103,
+      "weekend": 120,
+      "semaine": 635
+    },
+    "alpes_5": {
+      "nuit": 103,
+      "weekend": 133,
+      "semaine": 662
+    }
+  },
+  "saisons": [
+    {
+      "nom": "Kerstvakantie",
+      "chaque_annee": true,
+      "debut": "2026-12-18",
+      "fin": "2027-01-02",
+      "regle": "3",
+      "prix": {
+        "provence_3": {
+          "nuit": 120,
+          "weekend": 147,
+          "semaine": 823
+        },
+        "provence_8": {
+          "nuit": 129,
+          "weekend": 170,
+          "semaine": 915
+        },
+        "alpes_2": {
+          "nuit": 115,
+          "weekend": 143,
+          "semaine": 741
+        },
+        "alpes_5": {
+          "nuit": 124,
+          "weekend": 166,
+          "semaine": 883
+        }
+      }
+    },
+    {
+      "nom": "Najaar 2026",
+      "chaque_annee": false,
+      "debut": "2026-09-26",
+      "fin": "2026-12-17",
+      "regle": "2",
+      "prix": {
+        "provence_3": {
+          "nuit": 92,
+          "weekend": 110,
+          "semaine": 547
+        },
+        "provence_8": {
+          "nuit": 97,
+          "weekend": 124,
+          "semaine": 754
+        },
+        "alpes_2": {
+          "nuit": 92,
+          "weekend": 106,
+          "semaine": 547
+        },
+        "alpes_5": {
+          "nuit": 92,
+          "weekend": 120,
+          "semaine": 598
+        }
+      }
+    },
+    {
+      "nom": "Pasen 2027",
+      "chaque_annee": false,
+      "debut": "2027-03-26",
+      "fin": "2027-03-28",
+      "regle": "2",
+      "prix": {
+        "provence_3": {
+          "nuit": 147,
+          "weekend": 147,
+          "semaine": 874
+        },
+        "provence_8": {
+          "nuit": 170,
+          "weekend": 170,
+          "semaine": 966
+        },
+        "alpes_2": {
+          "nuit": 143,
+          "weekend": 143,
+          "semaine": 842
+        },
+        "alpes_5": {
+          "nuit": 166,
+          "weekend": 166,
+          "semaine": 934
+        }
+      }
+    },
+    {
+      "nom": "April 2027",
+      "chaque_annee": false,
+      "debut": "2027-03-29",
+      "fin": "2027-04-29",
+      "regle": "2",
+      "prix": {
+        "provence_3": {
+          "nuit": 120,
+          "weekend": 147,
+          "semaine": 773
+        },
+        "provence_8": {
+          "nuit": 129,
+          "weekend": 170,
+          "semaine": 915
+        },
+        "alpes_2": {
+          "nuit": 115,
+          "weekend": 143,
+          "semaine": 741
+        },
+        "alpes_5": {
+          "nuit": 124,
+          "weekend": 166,
+          "semaine": 883
+        }
+      }
+    },
+    {
+      "nom": "Eind april – begin mei 2027",
+      "chaque_annee": false,
+      "debut": "2027-04-30",
+      "fin": "2027-05-04",
+      "regle": "2",
+      "prix": {
+        "provence_3": {
+          "nuit": 147,
+          "weekend": 147
+        },
+        "provence_8": {
+          "nuit": 170,
+          "weekend": 170
+        },
+        "alpes_2": {
+          "nuit": 143,
+          "weekend": 143
+        },
+        "alpes_5": {
+          "nuit": 166,
+          "weekend": 166
+        }
+      }
+    },
+    {
+      "nom": "Hemelvaartweekend 2027",
+      "chaque_annee": false,
+      "debut": "2027-05-05",
+      "fin": "2027-05-08",
+      "regle": "2",
+      "prix": {
+        "provence_3": {
+          "nuit": 147,
+          "weekend": 147
+        },
+        "provence_8": {
+          "nuit": 170,
+          "weekend": 170
+        },
+        "alpes_2": {
+          "nuit": 143,
+          "weekend": 143
+        },
+        "alpes_5": {
+          "nuit": 166,
+          "weekend": 166
+        }
+      }
+    },
+    {
+      "nom": "Mei 2027",
+      "chaque_annee": false,
+      "debut": "2027-05-09",
+      "fin": "2027-05-13",
+      "regle": "2",
+      "prix": {
+        "provence_3": {
+          "nuit": 129,
+          "weekend": 147,
+          "semaine": 874
+        },
+        "provence_8": {
+          "nuit": 138,
+          "weekend": 170,
+          "semaine": 966
+        },
+        "alpes_2": {
+          "nuit": 124,
+          "weekend": 143,
+          "semaine": 842
+        },
+        "alpes_5": {
+          "nuit": 133,
+          "weekend": 166,
+          "semaine": 934
+        }
+      }
+    },
+    {
+      "nom": "Pinksterweekend 2027",
+      "chaque_annee": false,
+      "debut": "2027-05-14",
+      "fin": "2027-05-16",
+      "regle": "2",
+      "prix": {
+        "provence_3": {
+          "nuit": 147,
+          "weekend": 147
+        },
+        "provence_8": {
+          "nuit": 170,
+          "weekend": 170
+        },
+        "alpes_2": {
+          "nuit": 143,
+          "weekend": 143
+        },
+        "alpes_5": {
+          "nuit": 166,
+          "weekend": 166
+        }
+      }
+    },
+    {
+      "nom": "Eind mei 2027",
+      "chaque_annee": false,
+      "debut": "2027-05-17",
+      "fin": "2027-06-03",
+      "regle": "2",
+      "prix": {
+        "provence_3": {
+          "nuit": 129,
+          "weekend": 147,
+          "semaine": 874
+        },
+        "provence_8": {
+          "nuit": 138,
+          "weekend": 170,
+          "semaine": 966
+        },
+        "alpes_2": {
+          "nuit": 124,
+          "weekend": 143,
+          "semaine": 842
+        },
+        "alpes_5": {
+          "nuit": 133,
+          "weekend": 166,
+          "semaine": 934
+        }
+      }
+    },
+    {
+      "nom": "Juni 2027",
+      "chaque_annee": false,
+      "debut": "2027-06-04",
+      "fin": "2027-06-25",
+      "regle": "2",
+      "prix": {
+        "provence_3": {
+          "nuit": 129,
+          "weekend": 147,
+          "semaine": 874
+        },
+        "provence_8": {
+          "nuit": 138,
+          "weekend": 170,
+          "semaine": 966
+        },
+        "alpes_2": {
+          "nuit": 124,
+          "weekend": 143,
+          "semaine": 842
+        },
+        "alpes_5": {
+          "nuit": 133,
+          "weekend": 166,
+          "semaine": 934
+        }
+      }
+    },
+    {
+      "nom": "Eind juni 2027",
+      "chaque_annee": false,
+      "debut": "2027-06-26",
+      "fin": "2027-07-02",
+      "regle": "2",
+      "prix": {
+        "provence_3": {
+          "nuit": 152,
+          "weekend": 170,
+          "semaine": 1058
+        },
+        "provence_8": {
+          "nuit": 175,
+          "weekend": 198,
+          "semaine": 1191
+        },
+        "alpes_2": {
+          "nuit": 147,
+          "weekend": 166,
+          "semaine": 1012
+        },
+        "alpes_5": {
+          "nuit": 166,
+          "weekend": 184,
+          "semaine": 1104
+        }
+      }
+    },
+    {
+      "nom": "Eerste week van juli 2027",
+      "chaque_annee": false,
+      "debut": "2027-07-03",
+      "fin": "2027-07-09",
+      "regle": "samedi",
+      "prix": {
+        "provence_3": {
+          "nuit": 179,
+          "weekend": 179,
+          "semaine": 1260
+        },
+        "provence_8": {
+          "nuit": 190,
+          "weekend": 190,
+          "semaine": 1334
+        },
+        "alpes_2": {
+          "nuit": 175,
+          "weekend": 175,
+          "semaine": 1224
+        },
+        "alpes_5": {
+          "nuit": 185,
+          "weekend": 185,
+          "semaine": 1297
+        }
+      }
+    },
+    {
+      "nom": "Zomer 2027",
+      "chaque_annee": false,
+      "debut": "2027-07-10",
+      "fin": "2027-08-20",
+      "regle": "samedi",
+      "prix": {
+        "provence_3": {
+          "nuit": 213,
+          "weekend": 213,
+          "semaine": 1495
+        },
+        "provence_8": {
+          "nuit": 236,
+          "weekend": 236,
+          "semaine": 1651
+        },
+        "alpes_2": {
+          "nuit": 205,
+          "weekend": 205,
+          "semaine": 1435
+        },
+        "alpes_5": {
+          "nuit": 230,
+          "weekend": 230,
+          "semaine": 1610
+        }
+      }
+    },
+    {
+      "nom": "Einde zomer 2027",
+      "chaque_annee": false,
+      "debut": "2027-08-21",
+      "fin": "2027-08-27",
+      "regle": "samedi",
+      "prix": {
+        "provence_3": {
+          "nuit": 152,
+          "weekend": 170,
+          "semaine": 1058
+        },
+        "provence_8": {
+          "nuit": 175,
+          "weekend": 198,
+          "semaine": 1191
+        },
+        "alpes_2": {
+          "nuit": 147,
+          "weekend": 166,
+          "semaine": 1012
+        },
+        "alpes_5": {
+          "nuit": 166,
+          "weekend": 184,
+          "semaine": 1104
+        }
+      }
+    },
+    {
+      "nom": "Naseizoen 2027",
+      "chaque_annee": false,
+      "debut": "2027-08-28",
+      "fin": "2027-09-30",
+      "regle": "2",
+      "prix": {
+        "provence_3": {
+          "nuit": 120,
+          "weekend": 147,
+          "semaine": 773
+        },
+        "provence_8": {
+          "nuit": 129,
+          "weekend": 170,
+          "semaine": 915
+        },
+        "alpes_2": {
+          "nuit": 115,
+          "weekend": 143,
+          "semaine": 741
+        },
+        "alpes_5": {
+          "nuit": 124,
+          "weekend": 166,
+          "semaine": 883
+        }
+      }
+    }
+  ]
+}

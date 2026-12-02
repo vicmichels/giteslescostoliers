@@ -1,0 +1,26 @@
+{
+  "titre": "Bienvenue dans les Alpes-de-Haute-Provence",
+  "presentation": "Nos gîtes sont situés dans les Alpes-de-Haute-Provence, à quinze minutes de Sisteron, près de Saint-Vincent-sur-Jabron, face à la montagne de Lure.\n\nLes deux maisons, « La Provence » et « Les Alpes », sont installées sur le versant sud et offrent une vue dégagée sur les collines, la vallée, la rivière et le jardin. Chacune a son propre accès, l'un au sud, l'autre au nord.\n\nUne ancienne grange provençale a été entièrement rénovée dans le respect de l'architecture traditionnelle locale, avec des matériaux naturels et écologiques : argile, chanvre, bois, chaux et pierre.\n\nLa nature est riche et généreuse ici. La convivialité, la tranquillité, l'espace et le confort des hébergements en font une base idéale pour découvrir les Alpes-de-Haute-Provence.",
+  "petits_plus": [
+    {
+      "titre": "Pain frais maison",
+      "texte": "Nous cuisons notre pain nous-mêmes. Commandez-le sur demande : nous le livrons à votre logement."
+    },
+    {
+      "titre": "Piscine à débordement",
+      "texte": "Chauffée, ouverte du 1er mai au 15 septembre, avec vue sur les collines et les champs de lavande."
+    }
+  ],
+  "temoignages": [
+    {
+      "nom": "La famille Tissot",
+      "date": "Mai 2021",
+      "texte": "Se retrouver tous après ces mois si particuliers, quel plaisir ! Merci à nos hôtes pour leur gentillesse, leur sensibilité, leur délicieux pain au four… Nous nous souviendrons longtemps de ce petit séjour dans un cadre magnifique ! Au plaisir de vous revoir."
+    },
+    {
+      "nom": "La famille Gasnier",
+      "date": "Mai 2021",
+      "texte": "Merci beaucoup à tous les deux pour votre accueil et votre gentillesse. Nous avons passé un agréable week-end. Bon courage pour la suite de votre beau projet."
+    }
+  ]
+}

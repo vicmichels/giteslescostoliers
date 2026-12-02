@@ -1,0 +1,20 @@
+{
+  "titre": "Gîte Les Alpes",
+  "accroche": "Vakantiehuis van 90 m², voor 2 tot 5 personen",
+  "description": "Deze comfortabele gîte van 90 m² combineert een panoramisch uitzicht met een interieur in Provençaalse stijl.\n\nU huurt het hele huis (2 slaapkamers, 2 badkamers, 2 toiletten), voor 2 tot 5 personen, volwassenen en kinderen samen.\n\nVanaf het zuidterras kijkt u uit over het omliggende landschap en het overloopzwembad (open van 1 mei tot 15 september). Aan de westkant kunt u op een tweede terras dineren in de avondzon. Tuinmeubelen en een barbecue staan voor u klaar.\n\nEen hellend pad leidt naar de grote gemeenschappelijke tuin van 3.000 m²: zwembad, schaduwrijke plekjes, picknicktafel, ligstoelen en pingpongtafel. Onderaan de tuin stroomt de rivier de Beillon, waar u kunt pootjebaden, dammetjes bouwen of gewoon verkoeling zoeken.",
+  "composition": [
+    "Een ruime woonkamer met grote ramen en een houtkachel",
+    "Een volledig uitgeruste keuken",
+    "Een grote slaapkamer met toegang tot het terras (bed 140 + bed 90 + bed 80)",
+    "Een ruime slaapkamer die uitkomt op het terras (bed 160) en babyuitrusting: houten bedje, kinderstoel, verschoonkussen, badje",
+    "Twee badkamers, waarvan één met douche en toilet"
+  ],
+  "configurations": {
+    "opt1": {
+      "nom": "Les Alpes — 2 personen"
+    },
+    "opt2": {
+      "nom": "Les Alpes — hele gîte, 2 tot 5 personen"
+    }
+  }
+}

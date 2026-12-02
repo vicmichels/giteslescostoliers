@@ -1,0 +1,117 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Mode local : sur http://localhost, le CMS enregistre directement dans les fichiers
+# du dossier (lancer « npx decap-server » à côté). Sans effet sur le site en ligne.
+local_backend: true
+
+locale: "nl"
+# Adresse du site, pour le lien « voir le site » du CMS.
+site_url: "https://www.giteslescostoliers.com"
+display_url: "https://www.giteslescostoliers.com"
+# Logo des Costoliers sur la page de connexion du CMS (à la place de celui de Decap).
+logo_url: "/assets/images/logos/logo.png"
+# Pas de panneau d'aperçu à droite : il ne montre pas le vrai rendu du site.
+editor:
+  preview: false
+# Les photos ne sont pas modifiables dans le CMS pour l'instant :
+# elles sont listées dans data/images.json (voir README). media_folder reste obligatoire.
+media_folder: "assets/images"
+public_folder: "/assets/images"
+
+# Le CMS est en néerlandais (pour Maarten). Les noms (name) sont lus par les scripts du site :
+# ne pas les renommer. Les blocs marqués &nom sont réutilisés plus bas avec *nom.
+collections:
+  # --- 1. RÉSERVATIONS ET TARIFS ---
+  - name: "gestion"
+    label: "Reserveringen en prijzen"
+    description: "Verhuurde data blokkeren, prijzen en seizoenen wijzigen, kosten instellen."
+    files:
+      - label: "Data blokkeren (reserveringen)"
+        name: "calendrier"
+        file: "data/calendrier.json"
+        fields:
+          - label: "Verhuurde of onbeschikbare periodes"
+            name: "dates_bloquees"
+            widget: "list"
+            label_singular: "periode"
+            add_to_top: true
+            summary: "{{fields.debut | date('DD/MM/YYYY')}} → {{fields.fin | date('DD/MM/YYYY')}} · {{fields.logement}} · {{fields.note}}"
+            hint: "Blokkeer alleen wat echt verhuurd is: de site sluit zelf de formules die daardoor niet meer kunnen (bijvoorbeeld: La Provence hele gîte verhuurd sluit ook La Provence 2 tot 3 personen). Voorbije periodes mogen verwijderd worden."
+            fields:
+              - label: "Wat is verhuurd"
+                name: "logement"
+                widget: "select"
+                options:
+                  - {label: "La Provence — 2 tot 3 personen", value: "provence_3"}
+                  - {label: "La Provence — hele gîte, 2 tot 8 personen", value: "provence_8"}
+                  - {label: "Les Alpes — 2 personen", value: "alpes_2"}
+                  - {label: "Les Alpes — hele gîte, 2 tot 5 personen", value: "alpes_5"}
+                  - {label: "HET HELE DOMEIN (sluiting, werken…)", value: "total"}
+              - {label: "Aankomstdag", name: "debut", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false}
+              - {label: "Vertrekdag", name: "fin", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, hint: "Op de vertrekdag kan een nieuwe gast aankomen."}
+              - {label: "Reden (bv. Airbnb, Gîtes de France, werken, familie)", name: "note", widget: "string", required: false}
+
+      - label: "Prijzen en seizoenen"
+        name: "tarifs"
+        file: "data/tarifs.json"
+        description: "Prijzen voor de hele accommodatie (niet per persoon). Het laagseizoen geldt het hele jaar, behalve tijdens de seizoenen in de lijst. Weekendnacht = nacht van vrijdag op zaterdag en van zaterdag op zondag. De weekprijs vervangt 7 nachten in hetzelfde seizoen."
+        fields:
+          - label: "Prijzen laagseizoen (€)"
+            name: "prix_defaut"
+            widget: "object"
+            fields:
+              - label: "La Provence — 2 tot 3 personen"
+                name: "provence_3"
+                widget: "object"
+                fields: &grille
+                  - {label: "Nacht in de week (zondag → donderdag)", name: "nuit", widget: "number", value_type: "int", min: 0}
+                  - {label: "Weekendnacht (vrijdag en zaterdag)", name: "weekend", widget: "number", value_type: "int", min: 0}
+                  - {label: "Hele week (7 nachten)", name: "semaine", widget: "number", value_type: "int", min: 0}
+              - {label: "La Provence — hele gîte, 2 tot 8 personen", name: "provence_8", widget: "object", fields: *grille}
+              - {label: "Les Alpes — 2 personen", name: "alpes_2", widget: "object", fields: *grille}
+              - {label: "Les Alpes — hele gîte, 2 tot 5 personen", name: "alpes_5", widget: "object", fields: *grille}
+
+          - label: "Seizoenen"
+            name: "saisons"
+            widget: "list"
+            label_singular: "seizoen"
+            collapsed: true
+            summary: "{{fields.nom}} · {{fields.debut | date('DD/MM')}} → {{fields.fin | date('DD/MM')}}"
+            hint: "Een seizoen = een periode met eigen prijzen en, indien nodig, een eigen verblijfsregel. Vink « Elk jaar terug » aan, dan hoeft het seizoen volgend jaar niet opnieuw gemaakt te worden. Voor een feestdag die elk jaar verschuift (Pasen, Hemelvaart, Pinksteren): vinkje weg, het seizoen blijft in de lijst en elk jaar worden alleen de data aangepast. Als twee seizoenen overlappen: een seizoen van één jaar gaat voor op een seizoen « elk jaar », anders wint het onderste in de lijst."
+            fields:
+              - {label: "Naam (bv. Zomer, Kerstvakantie, Pasen 2027)", name: "nom", widget: "string"}
+              - {label: "Elk jaar terug op dezelfde data", name: "chaque_annee", widget: "boolean", default: true, hint: "Aangevinkt: alleen dag en maand tellen, het jaar van de data hieronder speelt geen rol."}
+              - {label: "Eerste nacht", name: "debut", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false}
+              - {label: "Laatste nacht (inbegrepen)", name: "fin", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, hint: "Voorbeeld: voor vertrek tot zaterdag 28 augustus is de laatste nacht vrijdag 27 augustus."}
+              - label: "Verblijfsregel in dit seizoen"
+                name: "regle"
+                widget: "select"
+                default: "2"
+                options:
+                  - {label: "Minimaal 2 nachten", value: "2"}
+                  - {label: "Minimaal 3 nachten", value: "3"}
+                  - {label: "Minimaal 7 nachten, van zaterdag tot zaterdag", value: "samedi"}
+                hint: "Zaterdag tot zaterdag: wie tijdens het seizoen aankomt of vertrekt, doet dat op een zaterdag. Een verblijf dat vóór het seizoen begint, mag op een zaterdag in het seizoen eindigen."
+              - label: "Prijzen in dit seizoen (€)"
+                name: "prix"
+                widget: "object"
+                hint: "Een lege formule houdt de prijs van het laagseizoen. Lege weekendnacht = zelfde prijs als een nacht in de week. Lege week = 7 nachten apart geteld."
+                fields:
+                  - {label: "La Provence — 2 tot 3 personen", name: "provence_3", widget: "object", collapsed: true, fields: &grille_saison [{label: "Nacht in de week (zondag → donderdag)", name: "nuit", widget: "number", value_type: "int", min: 0, required: false}, {label: "Weekendnacht (vrijdag en zaterdag)", name: "weekend", widget: "number", value_type: "int", min: 0, required: false}, {label: "Hele week (7 nachten)", name: "semaine", widget: "number", value_type: "int", min: 0, required: false}]}
+                  - {label: "La Provence — hele gîte, 2 tot 8 personen", name: "provence_8", widget: "object", collapsed: true, fields: *grille_saison}
+                  - {label: "Les Alpes — 2 personen", name: "alpes_2", widget: "object", collapsed: true, fields: *grille_saison}
+                  - {label: "Les Alpes — hele gîte, 2 tot 5 personen", name: "alpes_5", widget: "object", collapsed: true, fields: *grille_saison}
+
+      - label: "Regels en kosten"
+        name: "regles"
+        file: "data/regles.json"
+        fields:
+          - {label: "Minimaal verblijf de rest van het jaar (nachten)", name: "min_nuits", widget: "number", value_type: "int", min: 1, default: 2, hint: "Algemene regel. Een seizoen kan meer vragen (Prijzen en seizoenen), bijvoorbeeld 3 nachten met Kerst."}
+          - {label: "Borg (€)", name: "caution", widget: "number", value_type: "int", min: 0, default: 300, hint: "Wordt automatisch overgenomen in de huurvoorwaarden op de site."}
+          - {label: "Schoonmaakkosten (€)", name: "menage", widget: "number", value_type: "int", min: 0, default: 85, hint: "Komt bij de prijs van elk verblijf. Zet 0 om ze niet te tonen."}
+          - {label: "Toeslag huisdier (€)", name: "animal", widget: "number", value_type: "int", min: 0, required: false, hint: "Leeg laten: de site toont « prijs op aanvraag »."}
+
+  # Les textes des pages ne sont volontairement plus modifiables dans le CMS (pour l'instant).
+  # Pour les remettre : recoller ici le contenu de outils/cms-textes-desactive.yml (en français, à traduire).

@@ -1,0 +1,46 @@
+{
+  "titre": "Gîte La Provence ****",
+  "accroche": "Maison de vacances 4 étoiles, de 2 à 8 personnes",
+  "description": "Maison de vacances 4 étoiles labellisée dans le classement du Tourisme Meublé.\n\nLe gîte La Provence est entièrement exposé au sud. Toutes ses chambres ont accès à la terrasse qui entoure le gîte, avec vue sur la vallée du Jabron, la petite rivière « Le Beillon », les forêts, les collines et les champs de lavande.\n\nVous pouvez louer le gîte pour 2 à 3 personnes, avec accès à 73 m² (1 chambre, 1 salle de bain, 1 toilette), ou pour 2 à 8 personnes, avec accès à la maison entière de 105 m² (2 chambres, 2 salles de bain, 2 toilettes). Le mobilier en bois massif et les poutres en mélèze donnent à la maison un confort chaleureux.\n\nSur la terrasse sud, le mobilier de jardin et un barbecue vous attendent. Vous avez accès à un grand jardin de 3 000 m² avec piscine à débordement (ouverte du 1er mai au 15 septembre), endroits ombragés, table de pique-nique, chaises longues et tennis de table. En bas du jardin coule la rivière Beillon, où l'on peut patauger, construire des barrages ou simplement chercher la fraîcheur.",
+  "composition": [
+    "Un salon avec canapé-lit et poêle à bois",
+    "Une cuisine entièrement équipée",
+    "Une grande chambre avec accès à la terrasse (lit 160 + lit 90) et équipement bébé : lit en bois, chaise haute, matelas à langer, baignoire",
+    "Une salle de douche séparée (5 m²) avec douche à l'italienne, lavabo et placards",
+    "Une chambre avec accès à la terrasse (lit 140 + lit 90) et salle de bain privée — maison entière uniquement",
+    "Deux toilettes séparées avec lavabo"
+  ],
+  "configurations": {
+    "opt1": {
+      "nom": "La Provence — 2 à 3 personnes",
+      "capacite": 3,
+      "surface": "73 m²",
+      "lits_simples": 1,
+      "lits_doubles": 1
+    },
+    "opt2": {
+      "nom": "La Provence — gîte entier, 2 à 8 personnes",
+      "capacite": 8,
+      "surface": "105 m²",
+      "lits_simples": 2,
+      "lits_doubles": 2
+    }
+  },
+  "equipements": {
+    "wifi": true,
+    "tv": true,
+    "cuisine": true,
+    "lave_vaisselle": true,
+    "lave_linge": true,
+    "poele": true,
+    "chauffage": true,
+    "serviettes": true,
+    "douche": true,
+    "bebe": true,
+    "terrasse": true,
+    "piscine": true,
+    "entree_privee": false,
+    "cafe_the": false,
+    "pain": true
+  }
+}

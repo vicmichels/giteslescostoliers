@@ -1,0 +1,45 @@
+{
+  "titre": "Gîte Les Alpes",
+  "accroche": "Maison de vacances de 90 m², de 2 à 5 personnes",
+  "description": "Ce gîte confortable de 90 m² allie une vue panoramique à un intérieur de style provençal.\n\nVous louez la maison entière (2 chambres, 2 salles de bain, 2 toilettes), pour 2 à 5 personnes, adultes et enfants compris.\n\nDepuis la terrasse sud, la vue s'ouvre sur le paysage environnant et sur la piscine à débordement (ouverte du 1er mai au 15 septembre). Côté ouest, une seconde terrasse permet de dîner au soleil du soir. Le mobilier de jardin et un barbecue vous attendent.\n\nUn chemin en pente mène au grand jardin commun de 3 000 m² : piscine, endroits ombragés, table de pique-nique, chaises longues et tennis de table. En bas du jardin coule la rivière Beillon, où l'on peut patauger, construire des barrages ou simplement chercher la fraîcheur.",
+  "composition": [
+    "Un salon spacieux avec de grandes fenêtres et un poêle à bois",
+    "Une cuisine entièrement équipée",
+    "Une grande chambre avec accès à la terrasse (lit 140 + lit 90 + lit 80)",
+    "Une chambre spacieuse donnant sur la terrasse (lit 160) et équipement bébé : lit en bois, chaise haute, matelas à langer, baignoire",
+    "Deux salles de bain, dont une avec douche et toilette"
+  ],
+  "configurations": {
+    "opt1": {
+      "nom": "Les Alpes — 2 personnes",
+      "capacite": 2,
+      "surface": "90 m²",
+      "lits_simples": 0,
+      "lits_doubles": 1
+    },
+    "opt2": {
+      "nom": "Les Alpes — gîte entier, 2 à 5 personnes",
+      "capacite": 5,
+      "surface": "90 m²",
+      "lits_simples": 2,
+      "lits_doubles": 2
+    }
+  },
+  "equipements": {
+    "wifi": true,
+    "tv": true,
+    "cuisine": true,
+    "lave_vaisselle": true,
+    "lave_linge": true,
+    "poele": true,
+    "chauffage": true,
+    "serviettes": true,
+    "douche": true,
+    "bebe": true,
+    "terrasse": true,
+    "piscine": true,
+    "entree_privee": false,
+    "cafe_the": false,
+    "pain": true
+  }
+}

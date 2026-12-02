@@ -1,0 +1,162 @@
+# Partie « Textes » du CMS, retirée de admin/config.yml le 29/11/2026 pour simplifier le CMS.
+# Pour la remettre : recoller tout ce qui suit à la fin de admin/config.yml (sous « collections: », même indentation).
+
+  # --- 2. TEXTES DES PAGES (structure fixe : pas d'ajout ni de suppression de page) ---
+  - name: "pages"
+    label: "Textes : accueil et logements"
+    description: "Descriptions, formules, équipements et témoignages. Les photos ne se changent pas ici."
+    files:
+      - label: "Page d'accueil"
+        name: "page_accueil"
+        file: "data/accueil.json"
+        fields:
+          - {label: "Titre", name: "titre", widget: "string"}
+          - {label: "Texte de présentation", name: "presentation", widget: "text", hint: "Une ligne vide sépare deux paragraphes. « ## Titre » crée un intertitre. Des lignes commençant par « - » forment une liste. Une adresse www. devient un lien."}
+          - label: "Les petits plus (pain, piscine, restaurant…)"
+            name: "petits_plus"
+            widget: "list"
+            required: false
+            summary: "{{fields.titre}}"
+            hint: "Affichés sur l'accueil, côte à côte, dans cet ordre (3 conseillés)."
+            fields:
+              - {label: "Titre", name: "titre", widget: "string"}
+              - {label: "Texte court", name: "texte", widget: "text"}
+          - label: "Témoignages de clients"
+            name: "temoignages"
+            widget: "list"
+            required: false
+            summary: "{{fields.nom}} ({{fields.date}})"
+            hint: "Affichés en bas de la page d'accueil, dans cet ordre."
+            fields:
+              - {label: "Nom (ex. : La famille Martin)", name: "nom", widget: "string"}
+              - {label: "Date (ex. : Août 2025)", name: "date", widget: "string", required: false}
+              - {label: "Texte", name: "texte", widget: "text"}
+
+      - label: "Page : Gîte La Provence"
+        name: "page_provence"
+        file: "data/provence.json"
+        fields:
+          - {label: "Titre de la page", name: "titre", widget: "string"}
+          - {label: "Phrase d'accroche (sous le titre)", name: "accroche", widget: "string", required: false}
+          - {label: "Description", name: "description", widget: "text", hint: "Une ligne vide sépare deux paragraphes. « ## Titre » crée un intertitre. Des lignes commençant par « - » forment une liste. Une adresse www. devient un lien."}
+          - label: "Composition du logement"
+            name: "composition"
+            widget: "list"
+            required: false
+            field: {label: "Pièce", name: "piece", widget: "string"}
+          - label: "Formules de location"
+            name: "configurations"
+            widget: "object"
+            fields:
+              - label: "Formule 1 : une partie du gîte (3 personnes)"
+                name: "opt1"
+                widget: "object"
+                fields: &formule
+                  - {label: "Nom de la formule", name: "nom", widget: "string"}
+                  - {label: "Capacité maximale (personnes)", name: "capacite", widget: "number", value_type: "int", min: 1, hint: "Utilisée par la recherche de disponibilités : au-delà, cette formule n'est pas proposée."}
+                  - {label: "Surface", name: "surface", widget: "string", hint: "Exemple : 73 m²"}
+                  - {label: "Lits simples", name: "lits_simples", widget: "number", value_type: "int", min: 0, default: 0}
+                  - {label: "Lits doubles", name: "lits_doubles", widget: "number", value_type: "int", min: 0, default: 0}
+              - {label: "Formule 2 : maison entière (8 personnes)", name: "opt2", widget: "object", fields: *formule}
+          - &equipements
+            label: "Équipements inclus"
+            name: "equipements"
+            widget: "object"
+            collapsed: true
+            fields:
+              - {label: "Wi-Fi", name: "wifi", widget: "boolean", default: true}
+              - {label: "Télévision", name: "tv", widget: "boolean", default: true}
+              - {label: "Cuisine équipée", name: "cuisine", widget: "boolean", default: true}
+              - {label: "Lave-vaisselle", name: "lave_vaisselle", widget: "boolean", default: true}
+              - {label: "Lave-linge", name: "lave_linge", widget: "boolean", default: true}
+              - {label: "Poêle à bois", name: "poele", widget: "boolean", default: true}
+              - {label: "Chauffage inclus", name: "chauffage", widget: "boolean", default: true}
+              - {label: "Draps et serviettes inclus", name: "serviettes", widget: "boolean", default: true}
+              - {label: "Douche à l'italienne", name: "douche", widget: "boolean", default: true}
+              - {label: "Équipement bébé", name: "bebe", widget: "boolean", default: true}
+              - {label: "Terrasse, barbecue, mobilier de jardin", name: "terrasse", widget: "boolean", default: true}
+              - {label: "Piscine à débordement", name: "piscine", widget: "boolean", default: true}
+              - {label: "Entrée privée", name: "entree_privee", widget: "boolean", default: false}
+              - {label: "Café et thé offerts", name: "cafe_the", widget: "boolean", default: false}
+              - {label: "Pain frais maison sur demande", name: "pain", widget: "boolean", default: true}
+
+      - label: "Page : Gîte Les Alpes"
+        name: "page_alpes"
+        file: "data/alpes.json"
+        fields:
+          - {label: "Titre de la page", name: "titre", widget: "string"}
+          - {label: "Phrase d'accroche (sous le titre)", name: "accroche", widget: "string", required: false}
+          - {label: "Description", name: "description", widget: "text", hint: "Une ligne vide sépare deux paragraphes. « ## Titre » crée un intertitre. Des lignes commençant par « - » forment une liste. Une adresse www. devient un lien."}
+          - label: "Composition du logement"
+            name: "composition"
+            widget: "list"
+            required: false
+            field: {label: "Pièce", name: "piece", widget: "string"}
+          - label: "Formules de location"
+            name: "configurations"
+            widget: "object"
+            fields:
+              - {label: "Formule 1 : 2 personnes", name: "opt1", widget: "object", fields: *formule}
+              - {label: "Formule 2 : 5 personnes", name: "opt2", widget: "object", fields: *formule}
+          - *equipements
+
+  - name: "decouverte"
+    label: "Textes : découverte et infos"
+    description: "Nature, randonnée, vélo, piscine, activités, accès."
+    files:
+      - label: "Page : La nature (vallée du Jabron)"
+        name: "page_nature"
+        file: "data/nature.json"
+        fields:
+          - {label: "Titre", name: "titre", widget: "string"}
+          - {label: "Phrase d'accroche (sous le titre)", name: "accroche", widget: "string", required: false}
+          - {label: "Texte", name: "texte", widget: "text", hint: "Une ligne vide sépare deux paragraphes. « ## Titre » crée un intertitre. Des lignes commençant par « - » forment une liste. Une adresse www. devient un lien."}
+      - label: "Page : Randonnée"
+        name: "page_randonnee"
+        file: "data/randonnee.json"
+        fields:
+          - {label: "Titre", name: "titre", widget: "string"}
+          - {label: "Phrase d'accroche (sous le titre)", name: "accroche", widget: "string", required: false}
+          - {label: "Texte", name: "texte", widget: "text", hint: "Une ligne vide sépare deux paragraphes. « ## Titre » crée un intertitre. Des lignes commençant par « - » forment une liste. Une adresse www. devient un lien."}
+      - label: "Page : Vélo et VTT"
+        name: "page_velo"
+        file: "data/velo.json"
+        fields:
+          - {label: "Titre", name: "titre", widget: "string"}
+          - {label: "Phrase d'accroche (sous le titre)", name: "accroche", widget: "string", required: false}
+          - {label: "Texte", name: "texte", widget: "text", hint: "Une ligne vide sépare deux paragraphes. « ## Titre » crée un intertitre. Des lignes commençant par « - » forment une liste. Une adresse www. devient un lien."}
+      - label: "Page : La piscine"
+        name: "page_piscine"
+        file: "data/piscine.json"
+        fields:
+          - {label: "Titre", name: "titre", widget: "string"}
+          - {label: "Phrase d'accroche (sous le titre)", name: "accroche", widget: "string", required: false}
+          - {label: "Texte", name: "texte", widget: "text", hint: "Une ligne vide sépare deux paragraphes. « ## Titre » crée un intertitre. Des lignes commençant par « - » forment une liste. Une adresse www. devient un lien."}
+      - label: "Page : Autour des gîtes (activités)"
+        name: "page_activites"
+        file: "data/activites.json"
+        fields:
+          - {label: "Titre", name: "titre", widget: "string"}
+          - {label: "Phrase d'accroche (sous le titre)", name: "accroche", widget: "string", required: false}
+          - {label: "Texte", name: "texte", widget: "text", hint: "Une ligne vide sépare deux paragraphes. « ## Titre » crée un intertitre. Des lignes commençant par « - » forment une liste. Une adresse www. devient un lien."}
+      - label: "Page : Accès (itinéraire, distances)"
+        name: "page_acces"
+        file: "data/acces.json"
+        fields:
+          - {label: "Titre", name: "titre", widget: "string"}
+          - {label: "Phrase d'accroche (sous le titre)", name: "accroche", widget: "string", required: false}
+          - {label: "Texte", name: "texte", widget: "text", hint: "Une ligne vide sépare deux paragraphes. « ## Titre » crée un intertitre. Des lignes commençant par « - » forment une liste. Une adresse www. devient un lien."}
+      - label: "Page : Pain maison"
+        name: "page_pain"
+        file: "data/pain.json"
+        fields:
+          - {label: "Titre", name: "titre", widget: "string"}
+          - {label: "Phrase d'accroche (sous le titre)", name: "accroche", widget: "string", required: false}
+          - {label: "Texte", name: "texte", widget: "text", hint: "Une ligne vide sépare deux paragraphes. « ## Titre » crée un intertitre. Des lignes commençant par « - » forment une liste. Une adresse www. devient un lien."}
+      - label: "Page : Contact (texte à côté du formulaire)"
+        name: "page_contact"
+        file: "data/contact.json"
+        fields:
+          - {label: "Titre", name: "titre", widget: "string"}
+          - {label: "Phrase d'accroche (sous le titre)", name: "accroche", widget: "string", required: false}
+          - {label: "Texte", name: "texte", widget: "text", hint: "Une ligne vide sépare deux paragraphes. « ## Titre » crée un intertitre. Des lignes commençant par « - » forment une liste. Une adresse www. devient un lien."}

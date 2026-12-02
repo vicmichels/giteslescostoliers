@@ -1,0 +1,8 @@
+{
+  "_lisez-moi": "Réglages du site qui ne sont pas dans le CMS : moyens de paiement affichés en bas de chaque page (true = affiché).",
+  "paiements": {
+    "virement": true,
+    "cheques_vacances": true,
+    "carte": true
+  }
+}

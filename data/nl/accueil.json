@@ -1,0 +1,26 @@
+{
+  "titre": "Welkom in de Alpes-de-Haute-Provence",
+  "presentation": "Onze gîtes liggen in de Alpes-de-Haute-Provence, op een kwartier van Sisteron, vlak bij Saint-Vincent-sur-Jabron, tegenover de berg Lure.\n\nDe twee huizen, « La Provence » en « Les Alpes », liggen op de zuidhelling en kijken vrij uit over de heuvels, de vallei, de rivier en de tuin. Elk huis heeft een eigen toegang, het ene aan de zuidkant, het andere aan de noordkant.\n\nEen oude Provençaalse schuur werd volledig gerenoveerd met respect voor de traditionele bouwstijl van de streek, met natuurlijke en ecologische materialen: leem, hennep, hout, kalk en steen.\n\nDe natuur is hier rijk en gul. De gezelligheid, de rust, de ruimte en het comfort van de accommodaties maken er een ideale uitvalsbasis van om de Alpes-de-Haute-Provence te ontdekken.",
+  "petits_plus": [
+    {
+      "titre": "Vers zelfgebakken brood",
+      "texte": "Wij bakken ons brood zelf. Bestel het op verzoek: wij brengen het naar uw accommodatie."
+    },
+    {
+      "titre": "Overloopzwembad",
+      "texte": "Verwarmd, open van 1 mei tot 15 september, met uitzicht op de heuvels en de lavendelvelden."
+    }
+  ],
+  "temoignages": [
+    {
+      "nom": "Familie Tissot",
+      "date": "Mei 2021",
+      "texte": "Na deze bijzondere maanden weer allemaal samen zijn, wat een plezier! Dank aan onze gastheer en gastvrouw voor hun vriendelijkheid, hun attentheid en hun heerlijke ovenbrood… Dit korte verblijf in een prachtige omgeving zullen we nog lang onthouden. Graag tot ziens!"
+    },
+    {
+      "nom": "Familie Gasnier",
+      "date": "Mei 2021",
+      "texte": "Hartelijk dank aan jullie beiden voor het onthaal en de vriendelijkheid. We hebben een heerlijk weekend gehad. Veel succes met de rest van jullie mooie project."
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+[build]
+  publish = "."
+  command = ""
+  # Plan gratuit : chaque mise en ligne coûte 15 crédits (300 par mois). On ne reconstruit pas
+  # le site quand seuls des fichiers de travail changent (README, outils, guides), ni quand seules
+  # les données du CMS changent : le site lit calendrier/tarifs/regles directement sur GitHub
+  # (voir DONNEES_CMS dans js/main.js ; le dépôt doit être PUBLIC). Code 0 = ignorer.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)README.md' ':(exclude)outils/' ':(exclude)Claude outputs/' ':(exclude)data/calendrier.json' ':(exclude)data/tarifs.json' ':(exclude)data/regles.json'"
+
+# CDN d'images Netlify : les scripts du site appellent /.netlify/images?url=...&w=...
+# pour servir chaque photo redimensionnée et compressée. Rien à activer ici ;
+# remote_images ne sert qu'aux images hébergées sur un autre domaine.
+[images]
+  remote_images = []
+
+# Anciennes adresses du site Wix vers les nouvelles pages.
+# Une règle ne s'applique que si aucun fichier n'existe déjà à cette adresse.
+[[redirects]]
+  from = "/general-6"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/reservatie-gites"
+  to = "/reservation"
+  status = 301
+
+[[redirects]]
+  from = "/about-2"
+  to = "/reservation"
+  status = 301
+
+[[redirects]]
+  from = "/jabron-vallei"
+  to = "/nature"
+  status = 301
+
+[[redirects]]
+  from = "/wandelen"
+  to = "/randonnee"
+  status = 301
+
+[[redirects]]
+  from = "/fietsen-en-montainbiken"
+  to = "/velo"
+  status = 301
+
+[[redirects]]
+  from = "/table-d-hotes"
+  to = "/pain"
+  status = 301
+
+[[redirects]]
+  from = "/waterplezier"
+  to = "/piscine"
+  status = 301
+
+[[redirects]]
+  from = "/activiteiten-in-de-omgeving"
+  to = "/activites"
+  status = 301
+
+[[redirects]]
+  from = "/covid"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/broodservice"
+  to = "/pain"
+  status = 301
+
+[[redirects]]
+  from = "/foto-s"
+  to = "/nature"
+  status = 301
+
+[[redirects]]
+  from = "/ligging"
+  to = "/acces"
+  status = 301
+
+[[redirects]]
+  from = "/testai"
+  to = "/"
+  status = 301
+
+# Version néerlandaise de l'ancien site Wix (adresses en /nl/...) vers les pages néerlandaises.
+[[redirects]]
+  from = "/nl/general-6"
+  to = "/nl/"
+  status = 301
+
+[[redirects]]
+  from = "/nl/reservatie-gites"
+  to = "/nl/reservation"
+  status = 301
+
+[[redirects]]
+  from = "/nl/about-2"
+  to = "/nl/reservation"
+  status = 301
+
+[[redirects]]
+  from = "/nl/jabron-vallei"
+  to = "/nl/nature"
+  status = 301
+
+[[redirects]]
+  from = "/nl/wandelen"
+  to = "/nl/randonnee"
+  status = 301
+
+[[redirects]]
+  from = "/nl/fietsen-en-montainbiken"
+  to = "/nl/velo"
+  status = 301
+
+[[redirects]]
+  from = "/nl/table-d-hotes"
+  to = "/nl/pain"
+  status = 301
+
+[[redirects]]
+  from = "/nl/waterplezier"
+  to = "/nl/piscine"
+  status = 301
+
+[[redirects]]
+  from = "/nl/activiteiten-in-de-omgeving"
+  to = "/nl/activites"
+  status = 301
+
+[[redirects]]
+  from = "/nl/covid"
+  to = "/nl/"
+  status = 301
+
+[[redirects]]
+  from = "/nl/broodservice"
+  to = "/nl/pain"
+  status = 301
+
+[[redirects]]
+  from = "/nl/foto-s"
+  to = "/nl/nature"
+  status = 301
+
+[[redirects]]
+  from = "/nl/ligging"
+  to = "/nl/acces"
+  status = 301
+
+[[redirects]]
+  from = "/nl/testai"
+  to = "/nl/"
+  status = 301
+
+# Ancienne page Chambre d'hôtes (retirée en décembre 2026).
+[[redirects]]
+  from = "/chambres-dhotes"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/nl/chambres-dhotes"
+  to = "/nl/"
+  status = 301
+  force = true
+
+# Fichiers de travail du dépôt : jamais servis aux visiteurs.
+[[redirects]]
+  from = "/outils/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Dossier des guides générés par Claude sur le PC : jamais servi aux visiteurs.
+[[redirects]]
+  from = "/Claude outputs/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/Claude%20outputs/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Ancien PDF des conditions (ancienne version, avec coordonnées bancaires) : remplacé par l'annexe 1.
+# force = true : même si le fichier traîne encore quelque part, il n'est jamais servi.
+[[redirects]]
+  from = "/documents/conditions-de-location.pdf"
+  to = "/documents/annexe-1-conditions-generales-de-location.pdf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Page « introuvable » en néerlandais pour les adresses en /nl/ (sinon 404.html, en français).
+[[redirects]]
+  from = "/nl/*"
+  to = "/nl/404.html"
+  status = 404
+
+# --- En-têtes de sécurité, pour tout le site
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000"
+
+# --- Cache : photos, dessins, polices et PDF changent rarement (1 semaine).
+# Les fichiers .html, .css, .js et data/*.json gardent le réglage de Netlify
+# (toujours revérifiés), pour qu'une modification soit visible tout de suite.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/documents/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# L'administration (CMS) ne doit pas apparaître dans Google.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

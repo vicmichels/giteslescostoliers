@@ -1,0 +1,21 @@
+{
+  "titre": "Gîte La Provence ****",
+  "accroche": "Vakantiehuis met 4 sterren, voor 2 tot 8 personen",
+  "description": "Vakantiehuis met 4 sterren, erkend in de officiële classificatie van Meublés de Tourisme.\n\nGîte La Provence ligt volledig op het zuiden. Alle slaapkamers geven uit op het terras rond de gîte, met uitzicht op de Jabronvallei, het riviertje « Le Beillon », de bossen, de heuvels en de lavendelvelden.\n\nU kunt de gîte huren voor 2 tot 3 personen, met toegang tot 73 m² (1 slaapkamer, 1 badkamer, 1 toilet), of voor 2 tot 8 personen, met toegang tot het hele huis van 105 m² (2 slaapkamers, 2 badkamers, 2 toiletten). Het massief houten meubilair en de lorkenhouten balken geven het huis een warme sfeer.\n\nOp het zuidterras staan tuinmeubelen en een barbecue voor u klaar. U hebt toegang tot een grote tuin van 3.000 m² met overloopzwembad (open van 1 mei tot 15 september), schaduwrijke plekjes, een picknicktafel, ligstoelen en een pingpongtafel. Onderaan de tuin stroomt de rivier de Beillon, waar u kunt pootjebaden, dammetjes bouwen of gewoon verkoeling zoeken.",
+  "composition": [
+    "Een woonkamer met slaapbank en houtkachel",
+    "Een volledig uitgeruste keuken",
+    "Een grote slaapkamer met toegang tot het terras (bed 160 + bed 90) en babyuitrusting: houten bedje, kinderstoel, verschoonkussen, badje",
+    "Een aparte doucheruimte (5 m²) met inloopdouche, wastafel en kasten",
+    "Een slaapkamer met toegang tot het terras (bed 140 + bed 90) en eigen badkamer — alleen bij huur van het hele huis",
+    "Twee aparte toiletten met wastafel"
+  ],
+  "configurations": {
+    "opt1": {
+      "nom": "La Provence — 2 tot 3 personen"
+    },
+    "opt2": {
+      "nom": "La Provence — hele gîte, 2 tot 8 personen"
+    }
+  }
+}

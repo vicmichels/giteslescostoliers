@@ -1,0 +1,17 @@
+# Dossier local de Netlify CLI
+.netlify
+
+# Photos et documents d'origine (lourds) : ils restent sur ton PC.
+# Seules les versions web (assets/images/) et les PDF publiés (documents/) partent sur GitHub.
+# Penser à sauvegarder ce dossier ailleurs.
+originaux/
+
+# Fichiers temporaires
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Guides PDF générés par Claude (gardés sur le PC, pas publiés)
+Claude outputs/

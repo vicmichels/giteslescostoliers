@@ -1,0 +1,306 @@
+{
+  "_lisez-moi": "Toutes les photos du site (hors logo et dessins). Les fichiers sont produits par outils/optimiser_images.py à partir de originaux/photos/. « carrousel » (accueil) : photos qui défilent en haut de l'accueil, dans l'ordre. « alt » : description de la photo en français, « alt_nl » : la même en néerlandais. « principale » : grande photo en haut de page (null = pas de photo). « galerie » : vignettes en bas de page (liste vide = pas de galerie). Une photo dont le fichier manque est simplement masquée.",
+  "accueil": {
+    "carrousel": [
+      {
+        "src": "/assets/images/accueil/batisse-gites.jpg",
+        "alt": "Les gîtes Les Costoliers au milieu du jardin, face aux montagnes",
+        "alt_nl": "De gîtes Les Costoliers midden in de tuin, met uitzicht op de bergen"
+      },
+      {
+        "src": "/assets/images/piscine/piscine-debordement-vue.jpg",
+        "alt": "La piscine à débordement au ras de l'eau, face aux peupliers et à la forêt",
+        "alt_nl": "Het overloopzwembad vanaf het wateroppervlak, met uitzicht op de populieren en het bos"
+      },
+      {
+        "src": "/assets/images/piscine/20230615-101204.jpg",
+        "alt": "La piscine à débordement, ses transats et le mur en pierre sèche",
+        "alt_nl": "Het overloopzwembad met ligstoelen en de droge stenen muur"
+      },
+      {
+        "src": "/assets/images/vallee-du-jabron/vallee-du-jabron-04.jpg",
+        "alt": "Prairie fleurie de la vallée du Jabron, au pied des montagnes",
+        "alt_nl": "Bloeiende weide in de Jabronvallei, aan de voet van de bergen"
+      },
+      {
+        "src": "/assets/images/la-provence/la-provence-terrasse.jpg",
+        "alt": "La terrasse fleurie du gîte La Provence, face à la vallée",
+        "alt_nl": "Het bloemrijke terras van gîte La Provence, met uitzicht op de vallei"
+      },
+      {
+        "src": "/assets/images/vallee-du-jabron/vallee-du-jabron-01.jpg",
+        "alt": "La vallée du Jabron et ses prairies sous le soleil",
+        "alt_nl": "De Jabronvallei en haar weiden in de zon"
+      },
+      {
+        "src": "/assets/images/randonnee/randonnee-04.jpg",
+        "alt": "Les crêtes calcaires de la montagne de Lure, vues d'un sentier",
+        "alt_nl": "De kalkstenen bergkammen van de berg Lure, gezien vanaf een wandelpad"
+      }
+    ],
+    "presentation": {
+      "src": "/assets/images/accueil/batisse-les-alpes-la-provence.jpg",
+      "alt": "La bâtisse des gîtes La Provence et Les Alpes, dans la verdure",
+      "alt_nl": "Het gebouw van de gîtes La Provence en Les Alpes, in het groen"
+    },
+    "paysage": {
+      "src": "/assets/images/accueil/20180512-161153.jpg",
+      "alt": "La vallée du Jabron depuis le domaine",
+      "alt_nl": "De Jabronvallei gezien vanaf het domein"
+    }
+  },
+  "provence": {
+    "principale": {
+      "src": "/assets/images/la-provence/la-provence-terrasse-sud.jpg",
+      "alt": "Le gîte La Provence et sa terrasse sud",
+      "alt_nl": "Gîte La Provence en het zuidterras"
+    },
+    "galerie": [
+      {
+        "src": "/assets/images/la-provence/la-provence-terrasse.jpg",
+        "alt": "La terrasse du gîte La Provence, face à la vallée",
+        "alt_nl": "Het terras van gîte La Provence, met uitzicht op de vallei"
+      },
+      {
+        "src": "/assets/images/la-provence/la-provence-piece-a-vivre-clarte-confort.jpg",
+        "alt": "La pièce à vivre lumineuse, avec salon et cuisine",
+        "alt_nl": "De lichte leefruimte met zithoek en keuken"
+      },
+      {
+        "src": "/assets/images/la-provence/provence-pav.jpg",
+        "alt": "La cuisine équipée et la table en bois",
+        "alt_nl": "De uitgeruste keuken en de houten tafel"
+      },
+      {
+        "src": "/assets/images/la-provence/la-provence-cheminee.jpg",
+        "alt": "Le poêle à bois du salon",
+        "alt_nl": "De houtkachel in de woonkamer"
+      },
+      {
+        "src": "/assets/images/la-provence/la-provence-chambre-3.jpg",
+        "alt": "Chambre avec lit double",
+        "alt_nl": "Slaapkamer met tweepersoonsbed"
+      },
+      {
+        "src": "/assets/images/la-provence/la-provence-chambre-2.jpg",
+        "alt": "Chambre avec lit double et lit simple",
+        "alt_nl": "Slaapkamer met tweepersoonsbed en eenpersoonsbed"
+      },
+      {
+        "src": "/assets/images/la-provence/la-provence-chambre.jpg",
+        "alt": "Chambre, lit double et lampes de chevet",
+        "alt_nl": "Slaapkamer met tweepersoonsbed en nachtlampjes"
+      }
+    ]
+  },
+  "alpes": {
+    "principale": {
+      "src": "/assets/images/accueil/batisse-gites.jpg",
+      "alt": "La bâtisse des Costoliers, où se trouve le gîte Les Alpes",
+      "alt_nl": "Het gebouw van Les Costoliers, waar gîte Les Alpes zich bevindt"
+    },
+    "galerie": [
+      {
+        "src": "/assets/images/les-alpes/les-alpes-piece-a-vivre.jpg",
+        "alt": "La pièce à vivre, murs en pierre et poutres en bois",
+        "alt_nl": "De leefruimte met stenen muren en houten balken"
+      },
+      {
+        "src": "/assets/images/les-alpes/les-alpes-coin-cuisine.jpg",
+        "alt": "Le coin cuisine",
+        "alt_nl": "De keukenhoek"
+      },
+      {
+        "src": "/assets/images/les-alpes/les-alpes-coin-tv.jpg",
+        "alt": "Le coin salon avec télévision",
+        "alt_nl": "De zithoek met televisie"
+      },
+      {
+        "src": "/assets/images/les-alpes/les-alpes-ch-140.jpg",
+        "alt": "Chambre avec lit 140",
+        "alt_nl": "Slaapkamer met bed van 140"
+      },
+      {
+        "src": "/assets/images/les-alpes/les-alpes-ch-90-bewerkt.jpg",
+        "alt": "Chambre avec lit 90",
+        "alt_nl": "Slaapkamer met bed van 90"
+      },
+      {
+        "src": "/assets/images/les-alpes/les-alpes-salle-d-eau.jpg",
+        "alt": "La salle d'eau",
+        "alt_nl": "De badkamer"
+      },
+      {
+        "src": "/assets/images/les-alpes/les-alpes-vue-de-la-terrasse-nord.jpg",
+        "alt": "Vue depuis la terrasse nord, fleurs et montagnes",
+        "alt_nl": "Uitzicht vanaf het noordterras, bloemen en bergen"
+      }
+    ]
+  },
+  "piscine": {
+    "principale": {
+      "src": "/assets/images/piscine/20230615-101204.jpg",
+      "alt": "La piscine à débordement, ses transats et le mur en pierre sèche",
+      "alt_nl": "Het overloopzwembad met ligstoelen en de droge stenen muur"
+    },
+    "galerie": [
+      {
+        "src": "/assets/images/piscine/piscine-debordement-vue.jpg",
+        "alt": "La piscine à débordement au ras de l'eau, face aux peupliers et à la forêt",
+        "alt_nl": "Het overloopzwembad vanaf het wateroppervlak, met uitzicht op de populieren en het bos"
+      },
+      {
+        "src": "/assets/images/piscine/20230615-101149.jpg",
+        "alt": "Le bord de la piscine à débordement",
+        "alt_nl": "De rand van het overloopzwembad"
+      },
+      {
+        "src": "/assets/images/piscine/20230615-101750.jpg",
+        "alt": "L'accès à la piscine entre les murs en pierre",
+        "alt_nl": "De toegang tot het zwembad tussen de stenen muren"
+      },
+      {
+        "src": "/assets/images/piscine/20230615-103244.jpg",
+        "alt": "La piscine vue d'en haut, au milieu de la verdure",
+        "alt_nl": "Het zwembad van bovenaf, midden in het groen"
+      }
+    ]
+  },
+  "nature": {
+    "principale": {
+      "src": "/assets/images/accueil/20180512-161153.jpg",
+      "alt": "La vallée du Jabron sous le soleil",
+      "alt_nl": "De Jabronvallei in de zon"
+    },
+    "galerie": [
+      {
+        "src": "/assets/images/vallee-du-jabron/vallee-du-jabron-01.jpg",
+        "alt": "La vallée du Jabron et ses prairies, au pied des montagnes",
+        "alt_nl": "De Jabronvallei en haar weiden, aan de voet van de bergen"
+      },
+      {
+        "src": "/assets/images/vallee-du-jabron/vallee-du-jabron-04.jpg",
+        "alt": "Prairie aux fleurs jaunes dans la vallée du Jabron",
+        "alt_nl": "Weide met gele bloemen in de Jabronvallei"
+      },
+      {
+        "src": "/assets/images/vallee-du-jabron/vallee-du-jabron-05.jpg",
+        "alt": "Hautes herbes et collines boisées de la vallée",
+        "alt_nl": "Hoog gras en beboste heuvels in de vallei"
+      },
+      {
+        "src": "/assets/images/vallee-du-jabron/vallee-du-jabron-02.jpg",
+        "alt": "Collines boisées et crêtes au loin",
+        "alt_nl": "Beboste heuvels en bergkammen in de verte"
+      },
+      {
+        "src": "/assets/images/vallee-du-jabron/vallee-du-jabron-03.jpg",
+        "alt": "Un champ au soleil couchant, face aux montagnes",
+        "alt_nl": "Een veld bij zonsondergang, met uitzicht op de bergen"
+      },
+      {
+        "src": "/assets/images/vallee-du-jabron/vallee-du-jabron-06.jpg",
+        "alt": "Les gîtes, la vallée et un champ de lavande",
+        "alt_nl": "De gîtes, de vallei en een lavendelveld"
+      },
+      {
+        "src": "/assets/images/les-alpes/les-alpes-vue-de-la-terrasse-collines.jpg",
+        "alt": "Les collines vues depuis les gîtes",
+        "alt_nl": "De heuvels gezien vanaf de gîtes"
+      }
+    ]
+  },
+  "randonnee": {
+    "principale": {
+      "src": "/assets/images/randonnee/randonnee-01.jpg",
+      "alt": "Panorama sur les falaises et la vallée depuis un sommet",
+      "alt_nl": "Panorama over de rotswanden en de vallei vanaf een top"
+    },
+    "galerie": [
+      {
+        "src": "/assets/images/randonnee/randonnee-07.jpg",
+        "alt": "Un chemin de terre vers les montagnes",
+        "alt_nl": "Een zandweg richting de bergen"
+      },
+      {
+        "src": "/assets/images/randonnee/randonnee-04.jpg",
+        "alt": "Les crêtes calcaires de la montagne de Lure, vues d'un sentier",
+        "alt_nl": "De kalkstenen bergkammen van de berg Lure, gezien vanaf een wandelpad"
+      },
+      {
+        "src": "/assets/images/randonnee/randonnee-05.jpg",
+        "alt": "Prairie sèche et montagnes sous un ciel nuageux",
+        "alt_nl": "Droge weide en bergen onder een bewolkte hemel"
+      },
+      {
+        "src": "/assets/images/randonnee/randonnee-06.jpg",
+        "alt": "Vue plongeante sur la vallée depuis une falaise",
+        "alt_nl": "Uitzicht vanaf een rotswand diep in de vallei"
+      },
+      {
+        "src": "/assets/images/randonnee/randonnee-02.jpg",
+        "alt": "Un sentier étroit à flanc de colline",
+        "alt_nl": "Een smal pad op een heuvelflank"
+      },
+      {
+        "src": "/assets/images/randonnee/randonnee-03.jpg",
+        "alt": "Un sentier balisé sous les chênes",
+        "alt_nl": "Een bewegwijzerd pad onder de eiken"
+      }
+    ]
+  },
+  "velo": {
+    "principale": null,
+    "galerie": []
+  },
+  "restaurant": {
+    "principale": null,
+    "galerie": []
+  },
+  "activites": {
+    "principale": {
+      "src": "/assets/images/sisteron/img-9563.jpg",
+      "alt": "Le rocher de la Baume, face à Sisteron",
+      "alt_nl": "De rots van La Baume, tegenover Sisteron"
+    },
+    "galerie": [
+      {
+        "src": "/assets/images/sisteron/img-0082.jpg",
+        "alt": "Les remparts de la citadelle de Sisteron",
+        "alt_nl": "De vestingmuren van de citadel van Sisteron"
+      },
+      {
+        "src": "/assets/images/sisteron/img-0051.jpg",
+        "alt": "Le rocher de la Baume et le pont sur la Durance",
+        "alt_nl": "De rots van La Baume en de brug over de Durance"
+      },
+      {
+        "src": "/assets/images/sisteron/img-0028-m.jpg",
+        "alt": "Sisteron et son plan d'eau, vus de la citadelle",
+        "alt_nl": "Sisteron en de zwemvijver, gezien vanaf de citadel"
+      },
+      {
+        "src": "/assets/images/sisteron/img-9558.jpg",
+        "alt": "Un clocher de Sisteron et une sculpture de cycliste",
+        "alt_nl": "Een klokkentoren in Sisteron en een beeld van een wielrenner"
+      },
+      {
+        "src": "/assets/images/randonnee/randonnee-07.jpg",
+        "alt": "Un chemin vers les montagnes, autour de la vallée du Jabron",
+        "alt_nl": "Een pad richting de bergen, rond de Jabronvallei"
+      }
+    ]
+  },
+  "acces": {
+    "principale": {
+      "src": "/assets/images/vallee-du-jabron/vallee-du-jabron-05.jpg",
+      "alt": "La vallée du Jabron, où se trouvent les gîtes",
+      "alt_nl": "De Jabronvallei, waar de gîtes liggen"
+    },
+    "galerie": []
+  },
+  "pain": {
+    "principale": null,
+    "galerie": []
+  }
+}
