@@ -5,8 +5,9 @@ Site statique (HTML, CSS, JavaScript sans framework), en **français** (racine d
 - Adresse définitive : **https://www.giteslescostoliers.com** (français) et **https://www.giteslescostoliers.com/nl/** (néerlandais). Pour brancher le domaine, voir **§11**.
 
 - Dépôt GitHub : `vicmichels/giteslescostoliers` (branche `main`)
-- Hébergement : Netlify, qui redéploie automatiquement à chaque modification de `main`
-- Administration : `/admin/` sur le site en ligne (ex. `https://<ton-site>.netlify.app/admin/`)
+- Hébergement : Netlify, projet **giteslescostoliers** (`giteslescostoliers.netlify.app`), qui redéploie automatiquement à chaque modification du code sur `main`
+- Administration : **https://www.giteslescostoliers.com/admin/**
+- Comptes, réglages et raisons des choix : voir **§12**
 
 ---
 
@@ -19,10 +20,11 @@ Le propriétaire modifie un prix dans /admin/
 Decap CMS écrit le fichier data/tarifs.json et fait un commit sur GitHub
         │   (via Netlify Identity + Git Gateway)
         ▼
-Netlify voit le commit et redéploie le site (environ 1 minute)
+Netlify NE redéploie PAS (règle « ignore » de netlify.toml : seules les données ont changé)
         │
         ▼
-Les pages lisent data/*.json au chargement et affichent le nouveau prix
+Les pages lisent calendrier / tarifs / regles directement sur GitHub
+(raw.githubusercontent.com, cache de 1 à 5 minutes) et affichent le nouveau prix
 ```
 
 Il n'y a **ni base de données ni serveur** : tout le contenu modifiable est dans le dossier `data/`, et le code dans `js/` se contente de le lire.
@@ -154,7 +156,7 @@ git commit -m "Ce que j'ai changé"
 git push
 ```
 
-Netlify redéploie automatiquement. Suivre le déploiement : tableau de bord Netlify → le site → **Deploys**.
+Netlify redéploie automatiquement, sauf si seuls `README.md`, `outils/`, `Claude outputs/` ou `data/calendrier.json`, `data/tarifs.json`, `data/regles.json` ont changé (règle `ignore` de `netlify.toml`). Suivre le déploiement : tableau de bord Netlify → le site → **Deploys**.
 
 Si `git push` est refusé (« rejected… fetch first »), c'est que le propriétaire a modifié quelque chose dans le CMS entre-temps : faire `git pull`, puis `git push`.
 
@@ -206,7 +208,7 @@ Sur chaque page de logement, l'encadré « Réserver » calcule le prix, puis «
 
 1. **Forms → Enable form detection** (activer la détection des formulaires).
 2. Redéployer le site (un `git push` suffit). Les formulaires `demande-reservation` et `contact` apparaissent dans **Forms**.
-3. **Forms → Submission notifications → Add notification → Email notification** : formulaire `demande-reservation`, adresse `giteslescostoliers@proton.me`. Refaire la même chose pour le formulaire `contact` (une notification par formulaire).
+3. **Forms → Submission notifications → Add notification → Email notification** : adresse `giteslescostoliers@proton.me`, formulaire « Any form », objet laissé vide. Depuis novembre 2026, une adresse qui n'est pas celle du compte Netlify doit **confirmer** : Netlify lui envoie un e-mail avec un bouton « Confirm » ; rien n'arrive avant ce clic.
 4. Faire une demande de test depuis le site en ligne et vérifier qu'elle arrive (regarder aussi les indésirables la première fois).
 
 L'objet de l'e-mail est rempli par le site : « Demande de réservation · formule · dates · nom » ou « Message du site · sujet · nom » (avec [NL] si le client était sur la version néerlandaise). Répondre à l'e-mail répond directement au client.
@@ -444,7 +446,7 @@ On le sait donc tout de suite : l'erreur s'affiche au moment où le propriétair
 - [ ] **Prix** : le prix hors saison et les saisons Noël et Été reprennent les prix Wix (nuit, week-end, semaine ; décembre 2026). Ajouter les autres saisons voulues (Pâques, mai, juin, septembre…) dans le CMS.
 - [ ] **Caution** : 300 € sur le site (fiche Gîtes de France), mais **150 €** dans les conditions de 2020. Choisir, puis corriger dans le CMS (Règles et frais) : la page des conditions suit automatiquement.
 - [ ] Horaires repris des conditions de 2020 : arrivée 16 h-18 h, départ 8 h-10 h (la version 2019 disait départ 9 h-12 h).
-- [ ] Faire relire la page des conditions : seules les coquilles ont été corrigées, le sens est inchangé. **Le PDF original contient l'IBAN et le BIC** (comme sur l'ancien site) : à garder ou non, au choix du propriétaire. La page web, elle, ne les affiche pas.
+- [ ] Faire relire la page des conditions : seules les coquilles ont été corrigées, le sens est inchangé. L'ancien PDF avec l'IBAN a été supprimé (et retiré de l'historique Git) ; les annexes actuelles ne contiennent pas de coordonnées bancaires.
 - [ ] **Moyens de paiement** : virement, Chèques-Vacances et cartes Visa / Mastercard affichés (repris de l'ancien site), alors que les conditions ne parlent que de virement. Mettre à `false` dans `data/site.json` ce qui n'est pas accepté.
 - [ ] Icône Facebook officielle à ajouter (§6 bis).
 - [ ] Page « Autour des gîtes » : vérifier les jours de marché et les lieux (repris de l'ancien site, datant de 2019-2021).
@@ -459,11 +461,11 @@ On le sait donc tout de suite : l'erreur s'affiche au moment où le propriétair
 - [ ] **Mentions légales** (`outils/sources/mentions-legales-fr.html` et `-nl.html`) : ajouter le **numéro SIRET** si l'activité en a un, et vérifier la durée de conservation des données (3 ans indiqués).
 
 ### Technique
-- [ ] **Activer Netlify Forms et la notification e-mail** (§5 bis), puis faire une demande de test.
+- [x] Netlify Forms et la notification e-mail activés et testés (2 déc. 2026).
 - [ ] Prévoir le remplacement de Git Gateway (§9).
 
 ### Mise en ligne définitive
-- [ ] Brancher le domaine `giteslescostoliers.com` sur Netlify : suivre la liste du **§11**.
+- [x] Domaine branché le 2 déc. 2026 (§11 et §12). Reste : Search Console, liens des annonces, résiliation du Premium Wix (§11, étapes 5 et 6).
 
 ---
 
@@ -517,4 +519,31 @@ Enregistrer. Si Wix refuse de modifier ces enregistrements, c'est en général q
 - Si les e-mails `info@` passent par une offre achetée chez Wix (Google Workspace, par exemple), elle doit aussi rester active.
 - L'**abonnement Premium du site Wix** peut ensuite être résilié : le site Wix ne sert plus. Attendre quelques jours de bon fonctionnement avant de le faire.
 - Plus tard, si on le souhaite, le domaine peut être transféré chez un autre registraire (OVH, Gandi…) : ce n'est pas nécessaire et cela demande de recréer les enregistrements e-mail ; à faire avec prudence.
+
+---
+
+## 12. Ce qui est en place (2 décembre 2026)
+
+### Comptes
+- **Netlify** : équipe « Sites made by Vic », **ancien plan gratuit** (« free-is-free ») : pas de système de crédits ; 100 Go de bande passante, 300 minutes de build, 100 envois de formulaire par mois. Projet **giteslescostoliers** (créé en novembre 2024, ex-« appnotiftest »). L'e-mail du compte a été passé à `giteslescostoliers@proton.me` pour qu'il revienne au propriétaire.
+- **Pourquoi ce vieux projet** : depuis le 19 août 2026, tout nouveau projet du plan gratuit affiche un badge « Powered by Netlify » en bas à droite, impossible à retirer sans plan payant. Un projet créé avant cette date ne l'a pas. **Ne pas supprimer ni recréer ce projet** : un nouveau aurait le badge (et le système de crédits).
+- **GitHub** : dépôt `vicmichels/giteslescostoliers`, **public** (nécessaire pour que le site lise ses données sur raw.githubusercontent.com). Historique repris à zéro le 2 déc. 2026 (sauvegarde de l'ancien : `originaux/historique-git-avant-nettoyage-2026-12-02.bundle`, non versionnée).
+- Ne jamais mettre dans le dépôt : coordonnées bancaires, mots de passe, l'Excel des prix, ni une adresse e-mail privée. Les commits locaux utilisent `vicmichels@users.noreply.github.com`. **Attention : une publication depuis le CMS est signée avec l'e-mail du compte CMS** ; n'utiliser le CMS qu'avec le compte proton.
+
+### Réglages Netlify (projet giteslescostoliers)
+- Dépôt relié : GitHub `vicmichels/giteslescostoliers`, branche `main`, pas de commande de build, dossier publié « . » (lu dans `netlify.toml`).
+- Forms : détection activée ; formulaires `demande-reservation` et `contact` ; une notification e-mail « Any form » vers proton (confirmée).
+- Identity : activé, **Invite only**, connexion par e-mail + mot de passe. Utilisateur : `giteslescostoliers@proton.me`.
+- Git Gateway : activé (jeton GitHub stocké par Netlify ; si « Failed to persist entry » : Identity → Services → Git Gateway → Edit settings → nouveau jeton).
+- Domaine : `www.giteslescostoliers.com` principal, `giteslescostoliers.com` redirige ; certificat Let's Encrypt ; Force HTTPS activé.
+
+### DNS chez Wix (le domaine reste enregistré chez Wix, renouvellement le 3 déc. 2028)
+- A `giteslescostoliers.com` → `75.2.60.5` (au lieu des 3 IP Wix 185.230.63.171 / .186 / .107).
+- CNAME `www` → `giteslescostoliers.netlify.app` (au lieu de `cdn3.wixdns.net`).
+- Inchangés : MX Google Workspace, TXT (vérification Google, SPF), serveurs de noms `ns8/ns9.wixdns.net`, CNAME `de/en/fr/nl` (vers Wix, inutiles une fois le Premium Wix arrêté).
+- Retour arrière : remettre les 3 A Wix et le CNAME www vers `cdn3.wixdns.net`.
+
+### À faire
+- [ ] Résilier le Premium du site Wix après quelques jours (garder le domaine et Google Workspace).
+- [ ] Saisons 2028 dans le CMS avant l'été 2027 (les saisons datées s'arrêtent fin septembre 2027).
 
