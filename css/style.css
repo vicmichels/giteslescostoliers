@@ -594,6 +594,10 @@ blockquote footer { font-family: var(--texte); font-size: 0.95rem; color: var(--
     .icones { grid-auto-columns: minmax(0, 1fr); justify-content: stretch; gap: 1rem 0.6rem; }
     .icone-nom { font-size: 0.85rem; text-align: center; }
     .icones img { max-width: 90px; }
+    /* « Découvrir aussi » : colonnes égales sur une ligne (le modèle 140 px minimum débordait). */
+    .icones.petites { grid-template-columns: none; }
+    .icones.petites img { max-width: 80px; }
+    .icones.petites .icone-nom { font-size: 0.85rem; }
     .presentation, .piscine-grille { grid-template-columns: 1fr; gap: 2rem; }
     .presentation-photo { max-width: 320px; margin: 0 auto; }
     .page-simple.avec-dessin { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -666,3 +670,9 @@ blockquote footer { font-family: var(--texte); font-size: 0.95rem; color: var(--
 .liste-documents a::before { content: "↓ "; }
 .liste-documents span { font-size: 0.85rem; color: #666; white-space: nowrap; }
 .documents .petit { font-size: 0.88rem; color: #555; margin: 0.4rem 0 0; }
+
+/* Très petits téléphones : les noms de « Découvrir aussi » tiennent sans couper les mots. */
+@media (max-width: 380px) {
+    .icones.petites { column-gap: 0.25rem; }
+    .icones.petites .icone-nom { font-size: 0.78rem; overflow-wrap: normal; }
+}
