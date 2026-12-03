@@ -297,7 +297,7 @@ blockquote footer { font-family: var(--texte); font-size: 0.95rem; color: var(--
 .cartes figure { margin: 0; }
 .cartes iframe { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--trait); display: block; }
 .cartes figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4rem; }
-.credit-carte { grid-column: 1 / -1; font-size: 0.8rem; color: #777; margin: 0; }
+.credit-carte { grid-column: 1 / -1; font-size: 0.8rem; color: #595959; margin: 0; }
 @media (max-width: 860px) { .cartes { grid-template-columns: 1fr; } }
 .bouton-acces { margin-top: 2rem; padding: 1.2rem 1.5rem; background: var(--sauge-pale); }
 .bouton-acces p { margin-bottom: 0.8rem; }
@@ -345,7 +345,7 @@ blockquote footer { font-family: var(--texte); font-size: 0.95rem; color: var(--
 .infos-sejour .info-saisons { flex-basis: 100%; list-style: none; margin: 0.3rem 0 0; padding: 0.4rem 0.6rem; font-size: 0.82rem; color: #444; background: rgba(255, 255, 255, 0.55); border-radius: 4px; }
 .infos-sejour .info-saisons li { display: flex; justify-content: space-between; gap: 0.8rem; margin: 0; padding: 0.12rem 0; }
 .infos-sejour .info-dates { white-space: nowrap; font-weight: 600; }
-.infos-sejour .info-note { font-size: 0.8rem; color: #777; padding-top: 0.6rem; margin: 0; }
+.infos-sejour .info-note { font-size: 0.8rem; color: #595959; padding-top: 0.6rem; margin: 0; }
 .encadre .btn { display: block; text-align: center; }
 
 .galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
@@ -468,7 +468,7 @@ blockquote footer { font-family: var(--texte); font-size: 0.95rem; color: var(--
 .cal-mois { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 .cal-un-mois h3 { text-align: center; font-size: 1.05rem; margin: 0.4rem 0 0.8rem; }
 .cal-grille { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.cal-jsem { text-align: center; font-size: 0.75rem; color: #777; padding-bottom: 0.3rem; }
+.cal-jsem { text-align: center; font-size: 0.75rem; color: #595959; padding-bottom: 0.3rem; }
 .cal-jour { aspect-ratio: 1; border: 0; border-radius: 4px; background: none; font: inherit; font-size: 0.92rem; cursor: pointer; color: var(--encre); }
 .cal-jour:not(:disabled):not(.debut):not(.fin):not(.impossible):hover { background: var(--sauge-pale); }
 .cal-jour.impossible { color: #a9a9a3; cursor: not-allowed; }
