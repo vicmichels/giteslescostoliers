@@ -1,6 +1,12 @@
 {
   "dates_bloquees": [
     {
+      "logement": "provence_8",
+      "debut": "2026-12-30",
+      "fin": "2027-01-02",
+      "note": "airbnb"
+    },
+    {
       "logement": "alpes_5",
       "debut": "2026-12-08",
       "fin": "2027-04-30",
