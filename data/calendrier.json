@@ -1,3 +1,10 @@
 {
-  "dates_bloquees": []
+  "dates_bloquees": [
+    {
+      "logement": "alpes_5",
+      "debut": "2026-12-08",
+      "fin": "2027-04-30",
+      "note": "eigen gebruik familie"
+    }
+  ]
 }
