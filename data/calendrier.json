@@ -2,6 +2,12 @@
   "dates_bloquees": [
     {
       "logement": "provence_8",
+      "debut": "2027-06-02",
+      "fin": "2027-06-08",
+      "note": "rechtstreeks"
+    },
+    {
+      "logement": "provence_8",
       "debut": "2026-12-30",
       "fin": "2027-01-02",
       "note": "airbnb"
